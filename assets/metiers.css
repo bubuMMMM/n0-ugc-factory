@@ -256,3 +256,7 @@
   .cap-color{left:9%;transform:rotate(2.5deg);transform-origin:left top;align-items:flex-start}
   .cap-color span+span{transform:translateX(.25em)}
 }
+/* Surprised-reaction clips: faces fill the top two thirds, so captions sit in the lower band */
+.offer-card:after{background:linear-gradient(180deg,rgba(0,0,0,.04),transparent 45%,rgba(0,0,0,.42))}
+.offer-caption,.cap-stroke,.cap-color{top:auto;bottom:9%}
+.cap-stroke{bottom:8%}
