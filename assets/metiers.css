@@ -260,3 +260,6 @@
 .offer-card:after{background:linear-gradient(180deg,rgba(0,0,0,.04),transparent 45%,rgba(0,0,0,.42))}
 .offer-caption,.cap-stroke,.cap-color{top:auto;bottom:9%}
 .cap-stroke{bottom:8%}
+/* Tighter gap between the top nav and the hero badge */
+.offer-intro{padding-top:30px}
+@media(min-width:900px){.offer-intro{padding-top:48px;min-height:0}}
