@@ -215,11 +215,10 @@
 
 /* 2026-12 — hero videos, same trio as the homepage hero */
 .offer-featured{position:relative;width:calc(100% + 36px);margin:40px 0 0 -18px;display:flex;align-items:center;justify-content:center;gap:12px;overflow:hidden}
-.offer-card{position:relative;flex:0 0 154px;aspect-ratio:9/16;overflow:hidden;border-radius:20px;background:#e7e7e3}
+.offer-card{container-type:inline-size;position:relative;flex:0 0 154px;aspect-ratio:9/16;overflow:hidden;border-radius:20px;background:#e7e7e3}
 .offer-card.main{flex-basis:180px}
 .offer-card video{width:100%;height:100%;display:block;object-fit:cover;background:#e7e7e3}
 .offer-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04),transparent 38%,rgba(0,0,0,.16));pointer-events:none}
-.offer-card strong{position:absolute;z-index:2;top:58px;left:50%;transform:translateX(-50%);width:126px;color:#fff;font-size:20px;line-height:.96;font-weight:900;letter-spacing:-.8px;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.4)}
 .offer-intro>.offer-featured+.hero-form-wrap{margin-top:36px}
 @media(max-height:780px){.offer-featured{margin-top:30px}.offer-card{flex-basis:138px}.offer-card.main{flex-basis:160px}}
 @media(max-width:370px){.offer-featured{width:calc(100% + 24px);margin-left:-12px;gap:9px}.offer-card{flex-basis:138px}.offer-card.main{flex-basis:160px}}
@@ -232,5 +231,28 @@
   .offer-intro>.hero-form-wrap,.offer-intro>.offer-featured+.hero-form-wrap{grid-column:1;grid-row:auto;width:100%;margin:28px 0 0}
   .offer-card{flex:0 1 calc((100% - 24px) * .29);min-width:0;border-radius:22px}
   .offer-card.main{flex-basis:calc((100% - 24px) * .42)}
-  .offer-card strong{width:82%;top:18%;font-size:clamp(18px,1.8vw,26px);line-height:1.05}
+}
+
+/* Hero captions — one social-post style per card, kept inside the safe zone */
+.offer-caption{position:absolute;z-index:2;left:50%;top:15%;width:86%;margin:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.22em;text-align:center;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;pointer-events:none}
+.offer-caption span{display:inline-block;max-width:100%;white-space:nowrap}
+/* 1 — white label boxes (TikTok "background" text) */
+.cap-box{font-size:13px;font-size:10cqw;gap:.18em}
+.cap-box span{padding:.24em .5em .3em;border-radius:.38em;background:#fff;color:#0a0a0a;font-weight:800;line-height:1.05;letter-spacing:-.02em;box-shadow:0 .2em .6em rgba(0,0,0,.18)}
+.cap-box span+span{transform:translateX(.35em)}
+/* 2 — bold yellow with black outline (classic hook) */
+.cap-stroke{top:13%;font-size:21px;font-size:12.4cqw;gap:.02em;transform:translateX(-50%) rotate(-3deg)}
+.cap-stroke span{color:#ffe14d;font-weight:900;line-height:.98;letter-spacing:-.035em;text-transform:uppercase;text-shadow:-.06em -.06em 0 #000,.06em -.06em 0 #000,-.06em .06em 0 #000,.06em .06em 0 #000,0 -.07em 0 #000,0 .07em 0 #000,-.07em 0 0 #000,.07em 0 0 #000,0 .16em .3em rgba(0,0,0,.45)}
+.cap-stroke span+span{color:#fff;font-size:.78em}
+/* 3 — red highlight bars with a slight tilt */
+.cap-color{top:16%;font-size:14px;font-size:10.6cqw;gap:.12em;transform:translateX(-50%) rotate(2.5deg)}
+.cap-color span{padding:.16em .42em .22em;background:#ff2e55;color:#fff;font-weight:850;line-height:1.05;letter-spacing:-.03em;border-radius:.2em;box-shadow:.12em .12em 0 #0a0a0a}
+.cap-color span+span{background:#0a0a0a;box-shadow:.12em .12em 0 #ff2e55;transform:translateX(-.3em)}
+/* Mobile: side cards are partly off-screen, so pin their captions to the visible inner edge */
+@media(max-width:899px){
+  .cap-box,.cap-color{width:auto;font-size:11.5px}
+  .cap-box{left:auto;right:6%;transform:none;align-items:flex-end}
+  .cap-box span+span{transform:none}
+  .cap-color{left:9%;transform:rotate(2.5deg);transform-origin:left top;align-items:flex-start}
+  .cap-color span+span{transform:translateX(.25em)}
 }
