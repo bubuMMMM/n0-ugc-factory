@@ -42,6 +42,10 @@ const MIGRATIONS=[
   {
     "id": "010_render_contract.sql",
     "sql": "alter table if exists hook_assignments\n  add column if not exists hook_style text not null default 'short',\n  add column if not exists max_lines integer not null default 2,\n  add column if not exists safe_for_auto_approval boolean not null default false;\n\nalter table if exists hook_assignments\n  drop constraint if exists hook_assignments_hook_style_check;\n\nalter table if exists hook_assignments\n  add constraint hook_assignments_hook_style_check\n  check (hook_style in ('short','wall'));\n\nalter table if exists hook_assignments\n  drop constraint if exists hook_assignments_max_lines_check;\n\nalter table if exists hook_assignments\n  add constraint hook_assignments_max_lines_check\n  check (max_lines between 1 and 3);\n\nalter table if exists video_renders\n  add column if not exists width integer,\n  add column if not exists height integer,\n  add column if not exists layout_version text,\n  add column if not exists font_scale real,\n  add column if not exists text_rect jsonb,\n  add column if not exists horizontal_align text;\n"
+  },
+  {
+    "id": "011_clipfast_waitlist.sql",
+    "sql": "create table if not exists clipfast_waitlist (\n  id bigserial primary key,\n  email text not null,\n  format text not null check (format in ('shorts','pub','clip','film')),\n  project text,\n  source text,\n  created_at timestamptz not null default now(),\n  unique(email,format)\n);\n\ncreate index if not exists clipfast_waitlist_format_idx on clipfast_waitlist(format,created_at desc);\n"
   }
 ];
 module.exports={MIGRATIONS};

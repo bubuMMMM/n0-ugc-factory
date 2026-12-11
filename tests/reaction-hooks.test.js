@@ -20,7 +20,7 @@ test('hook validation rejects short or oversized copy rather than silently trunc
  assert.equal(normalizeHook('Ma réaction quand le client écrit 50 % de réduction.'),'Ma réaction quand le client écrit 50 % de réduction.');
 });
 test('frontend JavaScript parses and removes competing line clamp rules',()=>{
- const html=fs.readFileSync(require.resolve('../index.html'),'utf8');
+ const html=fs.readFileSync(require.resolve('../studio.html'),'utf8');
  for(const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(match[1]);
  const css=fs.readFileSync(require.resolve('../assets/reaction-gallery.css'),'utf8');
  assert.doesNotMatch(css+html,/-webkit-line-clamp\s*:/);

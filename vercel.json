@@ -10,6 +10,24 @@
       ]
     },
     {
+      "source": "/studio",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/ugc",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
       "source": "/business",
       "headers": [
         {
@@ -141,12 +159,16 @@
   ],
   "rewrites": [
     {
+      "source": "/studio",
+      "destination": "/studio.html"
+    },
+    {
       "source": "/business",
       "destination": "/business/index.html"
     },
     {
-      "source": "/metiers",
-      "destination": "/metiers/index.html"
+      "source": "/ugc",
+      "destination": "/ugc/index.html"
     },
     {
       "source": "/kebab",
@@ -235,5 +257,17 @@
       "maxDuration": 300
     }
   },
-  "crons": []
+  "crons": [],
+  "redirects": [
+    {
+      "source": "/metiers",
+      "destination": "/ugc",
+      "permanent": true
+    },
+    {
+      "source": "/metiers/:path*",
+      "destination": "/ugc",
+      "permanent": true
+    }
+  ]
 }

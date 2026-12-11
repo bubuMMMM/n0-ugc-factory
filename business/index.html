@@ -263,7 +263,7 @@ button{cursor:pointer}
     <p class="menu-kicker">NAVIGATION</p>
     <nav class="menu-links">
       <a href="/">Accueil <span>→</span></a>
-      <a href="/metiers">Métiers <span>→</span></a>
+      <a href="/ugc">Vidéos UGC <span>→</span></a>
       <a href="/business">Business <span>→</span></a>
     </nav>
   </div>
@@ -337,7 +337,7 @@ button{cursor:pointer}
         createdAt:Date.now()
       }));
     }catch(err){}
-    location.href="/?business=1#analyser";
+    location.href="/studio?business=1#analyser";
   });
 
   fetch("/videos.txt",{cache:"force-cache"})
