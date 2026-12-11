@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f7f5">
-<title>clipfa.st — Le studio vidéo : UGC, shorts, pubs, clips et films</title>
+<title>clipfa.st — Le studio vidéo IA : UGC, shorts, pubs, clips et films</title>
 <meta name="description" content="Clipfast crée vos vidéos UGC, shorts, publicités, clips musicaux et films. Disponible aujourd'hui : 1000 vidéos UGC prêtes à publier pour 129 €.">
 <script>
 /* Old links to the video tool (payment return, business handoff, #analyser) now live on /studio. */
@@ -24,163 +24,224 @@
   --line:#dededa;
   --frame:#161615;
   --rec:#ff2e55;
-  --radius-frame:14px;
+  --sub:#ffe14d;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-img,video{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.wrap{width:min(100% - 28px,1240px);margin:0 auto}
+video{display:block}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(100% - 32px,1240px);margin:0 auto}
 
-/* Top bar — same pill as /ugc */
-.topbar{height:58px;margin:14px auto 0;width:min(100% - 28px,1240px);border-radius:40px;background:#050505;color:#fff;display:flex;align-items:center;gap:14px;padding:0 10px 0 20px}
+/* ---------- Top bar (same pill as /ugc) ---------- */
+.topbar{height:58px;margin:14px auto 0;width:min(100% - 28px,1240px);border-radius:40px;background:#050505;color:#fff;display:flex;align-items:center;gap:14px;padding:0 9px 0 20px}
 .brand{font:700 27px/1 Georgia,"Times New Roman",serif;letter-spacing:-1.7px;text-decoration:none}
-.topnav{display:none;gap:22px;margin-left:28px;font-size:13px;font-weight:600;color:#bdbdb8}
+.topnav{display:none;gap:24px;margin-left:30px;font-size:13px;font-weight:600;color:#b8b8b3}
 .topnav a{text-decoration:none}.topnav a:hover{color:#fff}
-.start{margin-left:auto;display:flex;align-items:center;height:40px;padding:0 18px;background:#fff;border-radius:30px;color:#090909;font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap}
+.start{margin-left:auto;display:flex;align-items:center;gap:12px;height:40px;padding:0 16px 0 18px;background:#fff;border-radius:30px;color:#090909;font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap}
+.start span{font-size:20px;font-weight:400}
 
-/* Hero */
-.hero{padding:40px 0 0;text-align:center}
-.hero h1{margin:0 auto;max-width:900px;font-size:clamp(42px,11.4vw,58px);line-height:.95;font-weight:540;letter-spacing:-.06em;text-wrap:balance}
-.hero-copy{max-width:520px;margin:18px auto 0;color:var(--muted);font-size:16px;line-height:1.42;letter-spacing:-.3px}
+/* ---------- Hero ---------- */
+.hero{padding:30px 0 0;text-align:center}
+.badge{position:relative;isolation:isolate;overflow:hidden;width:max-content;max-width:100%;min-height:38px;margin:0 auto 24px;padding:9px 16px;border:1px solid #deded9;border-radius:999px;background:rgba(238,238,234,.88);color:#2b2b2b;display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:-.2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 8px 28px rgba(0,0,0,.035)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 3px rgba(255,46,85,.16)}
+.badge:before{content:"";position:absolute;z-index:-1;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 42%,rgba(255,152,39,.62) 50%,rgba(255,255,255,.92) 56%,transparent 70%);background-size:260% 100%;animation:shine 7s ease-in-out infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@keyframes shine{0%,62%{background-position:100% 0}100%{background-position:-70% 0}}
+.hero h1{margin:0 auto;font-size:clamp(42px,11.6vw,56px);line-height:.96;font-weight:520;letter-spacing:-.058em}
+.hero h1 .line{display:block;white-space:nowrap}
+.rotator{display:inline-grid;vertical-align:top;text-align:left;justify-items:start;overflow:visible;transition:width .5s cubic-bezier(.2,.8,.25,1)}
+.rotator span{white-space:nowrap}
+.rotator span{grid-area:1/1;opacity:0;transform:translateY(.32em);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.25,1)}
+.rotator span.is-on{opacity:1;transform:none}
+.rotator span.is-off{opacity:0;transform:translateY(-.32em)}
+.hero-copy{max-width:520px;margin:18px auto 0;color:#8a8a8a;font-size:16px;line-height:1.35;font-weight:500;letter-spacing:-.45px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:750;text-decoration:none;border:1px solid var(--ink);transition:background .15s,color .15s}
-.btn-primary{background:var(--ink);color:#fff}.btn-primary:hover{background:#2a2a2a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:50px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:750;text-decoration:none;border:1px solid var(--ink);transition:background .15s,color .15s,transform .15s}
+.btn span{font-size:19px;font-weight:400}
+.btn-primary{background:var(--ink);color:#fff}.btn-primary:hover{background:#2a2a2a;transform:translateY(-1px)}
 .btn-ghost{background:transparent;color:var(--ink)}.btn-ghost:hover{background:#ecece8}
 
-/* The memorable thing: every format in its true screen ratio, on one baseline */
-.reel{margin:40px 0 0;padding:0 14px 6px;display:flex;align-items:flex-end;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;text-align:left}
+/* ---------- The reel: every format at its true ratio, on one baseline ---------- */
+.reel{margin:38px 0 0;padding:6px 16px 8px;display:flex;align-items:flex-end;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;text-align:left}
 .reel::-webkit-scrollbar{display:none}
 .shot{flex:none;scroll-snap-align:center;margin:0}
-.shot .screen{position:relative;overflow:hidden;border-radius:var(--radius-frame);background:var(--frame);color:#f2f2ee}
-.shot video{width:100%;height:100%;object-fit:cover}
-.shot figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:12px;font-weight:650;letter-spacing:-.1px}
+.screen{container-type:inline-size;position:relative;overflow:hidden;border-radius:16px;background:var(--frame);color:#fff;transition:box-shadow .35s ease}
+.shot[data-on] .screen{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.screen>video{width:100%;height:100%;object-fit:cover}
+.screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 26%,transparent 52%,rgba(0,0,0,.42))}
+.shot figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px;font-weight:650;letter-spacing:-.15px}
 .shot figcaption span{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
-.r-916 .screen{aspect-ratio:9/16}.r-45 .screen{aspect-ratio:4/5}.r-169 .screen{aspect-ratio:16/9}.r-239 .screen{aspect-ratio:2.39/1}
-.reel .s-ugc{width:124px}.reel .s-shorts{width:104px}.reel .s-pub{width:136px}.reel .s-clip{width:232px}.reel .s-film{width:270px}
-.live{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;font-weight:700;backdrop-filter:blur(6px)}
-.live:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rec)}
-.soon{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center}
-.soon b{display:block;font-size:15px;font-weight:650;letter-spacing:-.3px}
-.soon small{display:block;margin-top:4px;color:#9b9b95;font-size:11px}
-.r-239 .screen:before,.r-169 .screen:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 10%,rgba(255,255,255,.08),transparent 55%)}
-.r-45 .screen:before{content:"";position:absolute;inset:12% 18%;border:1px dashed rgba(255,255,255,.16);border-radius:8px}
+.r-916{aspect-ratio:9/16}.r-45{aspect-ratio:4/5}.r-169{aspect-ratio:16/9}.r-239{aspect-ratio:2.39/1}
+.reel .s-ugc{width:150px}.reel .s-shorts{width:124px}.reel .s-pub{width:168px}.reel .s-clip{width:250px}.reel .s-film{width:300px}
+.tag{position:absolute;z-index:3;left:8px;top:8px;display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:99px;background:rgba(0,0,0,.5);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:-.1px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tag.live:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rec)}
+.tag.soon{background:rgba(255,255,255,.16)}
 
-/* Sections */
-.section{padding:84px 0 0}
-.section-head{max-width:640px}
-main h2{margin:0;font-size:clamp(34px,8.4vw,52px);line-height:.98;font-weight:540;letter-spacing:-.055em;text-wrap:balance}
-.section-head p{margin:14px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
+/* Social captions (same family as /ugc) */
+.cap{position:absolute;z-index:2;left:50%;bottom:9%;width:88%;margin:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+.cap span{display:inline-block;max-width:100%;white-space:nowrap}
+.cap-stroke{font-size:12.4cqw;gap:.02em;transform:translateX(-50%) rotate(-3deg)}
+.cap-stroke span{color:var(--sub);font-weight:900;line-height:.98;letter-spacing:-.035em;text-transform:uppercase;text-shadow:-.06em -.06em 0 #000,.06em -.06em 0 #000,-.06em .06em 0 #000,.06em .06em 0 #000,0 -.07em 0 #000,0 .07em 0 #000,-.07em 0 0 #000,.07em 0 0 #000,0 .16em .3em rgba(0,0,0,.45)}
+.cap-stroke span+span{color:#fff;font-size:.78em}
+.cap-box{font-size:10cqw;gap:.18em}
+.cap-box span{padding:.24em .5em .3em;border-radius:.38em;background:#fff;color:#0a0a0a;font-weight:800;line-height:1.05;letter-spacing:-.02em;box-shadow:0 .2em .6em rgba(0,0,0,.18)}
+.cap-box span+span{transform:translateX(.3em)}
+.cap-color{font-size:10.6cqw;gap:.12em;transform:translateX(-50%) rotate(2.5deg)}
+.cap-color span{padding:.16em .42em .22em;background:var(--rec);color:#fff;font-weight:850;line-height:1.05;letter-spacing:-.03em;border-radius:.2em;box-shadow:.12em .12em 0 #0a0a0a}
+.cap-color span+span{background:#0a0a0a;box-shadow:.12em .12em 0 var(--rec);transform:translateX(-.3em)}
 
-/* Formats list — each row carries its frame at true ratio */
-.formats{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
-.format{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
-.thumb{display:flex;align-items:center;justify-content:center;height:120px}
-.thumb i{display:block;height:100%;border-radius:9px;background:var(--frame);overflow:hidden}
-.thumb video{width:100%;height:100%;object-fit:cover}
-.t-916 i{aspect-ratio:9/16}.t-45 i{height:86%;aspect-ratio:4/5}.t-169 i{width:100%;height:auto;aspect-ratio:16/9}.t-239 i{width:100%;height:auto;aspect-ratio:2.39/1}
+/* Pub: a sponsored-post frame around real footage */
+.ad-top{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;align-items:center;gap:.55em;padding:4.5cqw 5cqw;font-size:6.2cqw;font-weight:700;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent)}
+.ad-top i{width:1.9em;height:1.9em;border-radius:50%;background:conic-gradient(from 200deg,#ff9827,var(--rec),#7a5cff,#ff9827);box-shadow:0 0 0 .14em #fff}
+.ad-top small{display:block;font-size:.82em;font-weight:500;opacity:.8}
+.ad-cta{position:absolute;z-index:3;left:5cqw;right:5cqw;bottom:5cqw;display:flex;justify-content:space-between;align-items:center;padding:.62em .8em;border-radius:.55em;background:#fff;color:#0a0a0a;font-size:6.4cqw;font-weight:800;letter-spacing:-.02em}
+.ad-cta b{font-weight:400;font-size:1.25em;line-height:.6}
+
+/* Clip: stage light + live equaliser + title lockup */
+.viz-clip{background:radial-gradient(60% 90% at 22% 8%,rgba(255,46,85,.55),transparent 60%),radial-gradient(55% 80% at 85% 0%,rgba(122,92,255,.55),transparent 62%),radial-gradient(90% 60% at 50% 110%,rgba(255,152,39,.35),transparent 70%),#0d0b12}
+.viz-clip .lockup{position:absolute;z-index:2;left:6cqw;top:12cqw}
+.viz-clip .lockup b{display:block;font:italic 400 10cqw/1 Georgia,"Times New Roman",serif;letter-spacing:-.03em}
+.viz-clip .lockup small{display:block;margin-top:2.4cqw;font-size:3.6cqw;font-weight:600;opacity:.75}
+.eq{position:absolute;z-index:2;left:6cqw;right:6cqw;bottom:7cqw;height:20cqw;display:flex;align-items:flex-end;gap:1.3cqw}
+.eq i{flex:1;height:30%;border-radius:1cqw 1cqw 0 0;background:linear-gradient(180deg,#fff,rgba(255,255,255,.35));transform-origin:bottom}
+.time{position:absolute;z-index:2;right:6cqw;top:12.5cqw;font-size:3.6cqw;font-weight:600;font-variant-numeric:tabular-nums;opacity:.8}
+
+/* Film: dusk scene, grain, letterbox title and subtitle */
+.viz-film{background:linear-gradient(180deg,#14202e 0%,#2b3a4d 38%,#8f5a3f 72%,#e0894e 86%,#3a241a 100%)}
+.viz-film:before{content:"";position:absolute;inset:-50%;z-index:1;opacity:.28;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.viz-film .sun{position:absolute;z-index:1;left:58%;top:52%;width:16cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd08a,#f08a4b 55%,transparent 72%);filter:blur(.4cqw)}
+.viz-film .ridge{position:absolute;z-index:1;left:0;right:0;bottom:0;height:34%;background:#1d1410;clip-path:polygon(0 48%,12% 30%,24% 44%,38% 18%,52% 40%,66% 24%,80% 46%,92% 28%,100% 38%,100% 100%,0 100%)}
+.viz-film .title{position:absolute;z-index:2;left:0;right:0;top:20%;text-align:center}
+.viz-film .title small{display:block;font-size:2.6cqw;font-weight:600;letter-spacing:.32em;opacity:.8}
+.viz-film .title b{display:block;margin-top:1.2cqw;font:italic 400 7.4cqw/1 Georgia,"Times New Roman",serif;letter-spacing:-.02em}
+.viz-film .subtitle{position:absolute;z-index:2;left:0;right:0;bottom:7%;margin:0;text-align:center;font-size:3.6cqw;font-weight:600;color:var(--sub);text-shadow:0 0 .3em #000,0 .08em .1em #000}
+
+/* ---------- Sections ---------- */
+main h2{margin:0;font-size:clamp(36px,9vw,56px);line-height:.96;font-weight:540;letter-spacing:-.058em;text-wrap:balance}
+.section{padding:96px 0 0}
+.lede{margin:14px 0 0;max-width:520px;color:var(--muted);font-size:15.5px;line-height:1.5;letter-spacing:-.2px}
+
+/* Format rows */
+.formats{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
+.format{display:grid;grid-template-columns:104px 1fr;gap:12px 18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.mini{display:flex;align-items:center;justify-content:center;height:128px;grid-row:span 2}
+.mini .screen{border-radius:10px;width:100%}
+.mini .r-916{width:auto;height:100%}.mini .r-45{width:auto;height:86%}
+.mini .screen:after{display:none}
 .format h3{margin:0;font-size:22px;line-height:1.1;font-weight:620;letter-spacing:-.04em}
-.format p{margin:7px 0 0;color:#5f5f5a;font-size:14.5px;line-height:1.5;max-width:520px}
-.format .status{grid-column:2}
-.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
-.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:650}
+.format p{margin:6px 0 0;color:#5f5f5a;font-size:14.5px;line-height:1.48;max-width:520px}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;align-self:start}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:650;white-space:nowrap}
 .pill-live{background:var(--ink);color:#fff}.pill-live:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rec)}
-.pill-soon{border:1px solid var(--line);color:#5f5f5a}
-.link{font-size:13.5px;font-weight:700;text-underline-offset:4px}
-.link:hover{text-decoration-thickness:2px}
-button.link{border:0;background:none;padding:0;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pill-soon{border:1px solid var(--line);color:#5f5f5a;background:#fff}
+.link{font-size:13.5px;font-weight:700;text-underline-offset:4px;color:var(--ink)}
+button.link{border:0;background:none;padding:0;font:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;cursor:pointer}
 
 /* UGC — available today */
-.ugc{margin-top:84px;padding:64px 0 70px;background:#fff;border-block:1px solid #ececea}
-.ugc-grid{display:grid;gap:34px}
-.price{display:flex;align-items:baseline;gap:10px;margin-top:22px}
-.price strong{font-size:56px;line-height:1;font-weight:560;letter-spacing:-.06em}
-.price span{color:var(--muted);font-size:13px}
-.steps{list-style:none;counter-reset:step;margin:26px 0 0;padding:0;display:grid;gap:0}
-.steps li{counter-increment:step;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 0;border-top:1px solid #ececea;font-size:14.5px;line-height:1.4}
-.steps li:before{content:counter(step);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--ink);font-size:12px;font-weight:700}
-.steps b{font-weight:650}
-.ugc .actions{justify-content:flex-start;margin-top:26px}
-.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.wall div{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#e7e7e3}
-.wall video{width:100%;height:100%;object-fit:cover}
+.ugc{margin-top:96px;padding:72px 0 78px;background:#fff;border-block:1px solid #ececea}
+.ugc-grid{display:grid;gap:40px}
+.price{display:flex;align-items:baseline;gap:12px;margin-top:22px}
+.price strong{font-size:60px;line-height:1;font-weight:560;letter-spacing:-.06em}
+.price span{color:var(--muted);font-size:13.5px}
+.steps{list-style:none;counter-reset:step;margin:26px 0 0;padding:0}
+.steps li{counter-increment:step;display:grid;grid-template-columns:36px 1fr;gap:10px;padding:14px 0;border-top:1px solid #ececea;font-size:14.5px;line-height:1.45;color:#3d3d39}
+.steps li:before{content:counter(step);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700}
+.steps b{color:var(--ink);font-weight:650}
+.ugc .actions{justify-content:flex-start;margin-top:28px}
+.wall{display:flex;align-items:center;justify-content:center;gap:10px}
+.wall .screen{flex:0 0 31%;aspect-ratio:9/16;border-radius:18px}
+.wall .screen.main{flex-basis:36%}
 
-/* Waitlist */
-.waitlist{padding:84px 0 0}
-.wl-card{margin-top:30px;max-width:640px;padding:22px;border:1px solid var(--line);border-radius:22px;background:#fff}
+/* Waitlist — dark, like a screening room */
+.dark{margin-top:96px;}
+.ugc+.dark{margin-top:0}
+.dark{padding:84px 0 90px;background:#050505;color:#f2f2ee}
+.dark .lede{color:#9a9a94}
+.dark-grid{display:grid;gap:36px}
+.formats-mini{display:flex;align-items:flex-end;gap:8px;margin-top:30px}
+.formats-mini .screen{border-radius:8px}
+.formats-mini .r-916{width:44px}.formats-mini .r-45{width:62px}.formats-mini .r-169{width:110px}.formats-mini .r-239{width:132px}
+.formats-mini .screen:after{display:none}
+.wl-card{padding:20px;border:1px solid #232322;border-radius:22px;background:#0f0f0e}
 .wl-card fieldset{margin:0;padding:0;border:0}
 .wl-card legend{padding:0;margin-bottom:12px;font-size:13px;font-weight:650}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .choice{position:relative}
 .choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.choice span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 14px;border:1px solid #d8d8d3;border-radius:13px;font-size:14px;font-weight:650;transition:background .15s,border-color .15s,color .15s}
-.choice span small{color:var(--muted);font-weight:500;font-size:11.5px;font-variant-numeric:tabular-nums}
-.choice input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
-.choice input:checked+span small{color:#b9b9b4}
-.choice input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.choice span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:0 14px;border:1px solid #2e2e2c;border-radius:13px;font-size:14px;font-weight:650;transition:background .15s,border-color .15s,color .15s}
+.choice span small{color:#8b8b85;font-weight:500;font-size:11.5px;font-variant-numeric:tabular-nums}
+.choice input:checked+span{background:#fff;border-color:#fff;color:#090909}
+.choice input:checked+span small{color:#6b6b66}
+.choice input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
 .field{display:block;margin-top:18px}
 .field>span{display:block;margin-bottom:8px;font-size:13px;font-weight:650}
-.field>span em{font-style:normal;color:var(--muted);font-weight:500}
-.field input,.field textarea{width:100%;border:1px solid #d8d8d3;border-radius:13px;background:#fff;color:var(--ink);font:inherit;font-size:16px;padding:14px}
+.field>span em{font-style:normal;color:#8b8b85;font-weight:500}
+.field input,.field textarea{width:100%;border:1px solid #2e2e2c;border-radius:13px;background:#171716;color:#fff;font:inherit;font-size:16px;padding:14px}
+.field input::placeholder,.field textarea::placeholder{color:#74746f}
 .field textarea{min-height:92px;resize:vertical;line-height:1.45}
-.field input:focus,.field textarea:focus{outline:2px solid #555;outline-offset:1px}
+.field input:focus,.field textarea:focus{outline:2px solid #fff;outline-offset:1px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.submit{width:100%;margin-top:18px;min-height:54px;border:0;border-radius:13px;background:var(--ink);color:#fff;font:inherit;font-size:14.5px;font-weight:750;cursor:pointer}
-.submit:hover{background:#2a2a2a}.submit[disabled]{opacity:.6;cursor:wait}
+.submit{width:100%;margin-top:18px;min-height:54px;border:0;border-radius:13px;background:#fff;color:#090909;font:inherit;font-size:14.5px;font-weight:750;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.submit span:last-child{font-size:20px;font-weight:400}
+.submit:hover{background:#e9e9e4}.submit[disabled]{opacity:.6;cursor:wait}
 .wl-msg{margin:14px 0 0;font-size:13.5px;line-height:1.5}
 .wl-msg:empty{display:none}
-.wl-msg.error{color:#a12b2b}
-.wl-done{display:none}
+.wl-msg.error{color:#ff8fa3}
+.wl-done{display:none;padding:8px 4px}
 .wl-card.sent form{display:none}
 .wl-card.sent .wl-done{display:block}
-.wl-done h3{margin:0;font-size:24px;letter-spacing:-.04em;font-weight:600}
-.wl-done p{margin:8px 0 0;color:#5f5f5a;font-size:14.5px;line-height:1.5}
+.wl-done h3{margin:0;font-size:26px;letter-spacing:-.04em;font-weight:600}
+.wl-done p{margin:8px 0 0;color:#a7a7a1;font-size:14.5px;line-height:1.5}
 
 /* FAQ */
-.faq{padding:84px 0 0}
-.faq-list{margin-top:26px;border-top:1px solid var(--line);max-width:760px}
+.faq-list{margin-top:28px;border-top:1px solid var(--line);max-width:780px}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;position:relative;font-size:16px;font-weight:620;letter-spacing:-.2px}
+.faq summary{cursor:pointer;list-style:none;padding:19px 36px 19px 0;position:relative;font-size:16px;font-weight:620;letter-spacing:-.25px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";position:absolute;right:4px;top:14px;font-size:22px;font-weight:400}
+.faq summary:after{content:"+";position:absolute;right:4px;top:15px;font-size:22px;font-weight:400}
 .faq details[open] summary:after{content:"−"}
-.faq details p{margin:0 0 18px;color:#5f5f5a;font-size:14.5px;line-height:1.55;max-width:640px}
+.faq details p{margin:0 0 19px;color:#5f5f5a;font-size:14.5px;line-height:1.55;max-width:640px}
 
-footer{margin-top:90px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+footer{margin-top:96px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .foot .brand{font-size:23px}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:#5f5f5a}
 .foot nav a{text-decoration:none}.foot nav a:hover{color:var(--ink)}
 
-/* One orchestrated moment: frames settle onto the baseline */
+/* Motion: the reel lands once, the equaliser plays, nothing else moves */
 @media(prefers-reduced-motion:no-preference){
-  .reel .shot{animation:land .7s cubic-bezier(.2,.8,.25,1) both}
-  .reel .shot:nth-child(2){animation-delay:.06s}.reel .shot:nth-child(3){animation-delay:.12s}
-  .reel .shot:nth-child(4){animation-delay:.18s}.reel .shot:nth-child(5){animation-delay:.24s}
-  @keyframes land{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .reel .shot{animation:land .75s cubic-bezier(.2,.8,.25,1) both}
+  .reel .shot:nth-child(2){animation-delay:.07s}.reel .shot:nth-child(3){animation-delay:.14s}
+  .reel .shot:nth-child(4){animation-delay:.21s}.reel .shot:nth-child(5){animation-delay:.28s}
+  @keyframes land{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .eq i{animation:eq 1.1s ease-in-out infinite alternate}
+  .eq i:nth-child(3n){animation-duration:.8s}.eq i:nth-child(3n+1){animation-duration:1.4s;animation-delay:-.4s}
+  .eq i:nth-child(4n){animation-delay:-.7s}.eq i:nth-child(5n+2){animation-duration:.95s;animation-delay:-.2s}
+  @keyframes eq{0%{transform:scaleY(.35)}50%{transform:scaleY(1.9)}100%{transform:scaleY(.8)}}
 }
+@media(prefers-reduced-motion:reduce){.badge:before{animation:none}.rotator span{transition:none}}
 
 @media(max-width:370px){.hero h1{font-size:38px}.choices{grid-template-columns:1fr}}
-@media(min-width:700px){
+@media(min-width:760px){
   .topbar{height:64px;margin-top:24px;width:min(100% - 64px,1240px);padding:0 12px 0 28px}
   .wrap{width:min(100% - 64px,1240px)}
   .topnav{display:flex}
-  .hero{padding-top:64px}
-  .hero-copy{font-size:18px;max-width:600px}
-  .reel{justify-content:center;overflow:visible;padding:0 32px;gap:14px;max-width:1304px;margin:52px auto 0}
+  .hero{padding-top:52px}
+  .hero h1{font-size:clamp(56px,6.6vw,92px)}
+  .hero-copy{font-size:18px;max-width:600px;line-height:1.45;letter-spacing:-.4px}
+  .reel{justify-content:center;overflow:visible;padding:6px 32px 0;gap:16px;max-width:1320px;margin:56px auto 0}
   .reel .shot{flex:1 1 0;width:auto;min-width:0}
-  .reel .s-ugc{flex-grow:1.3}.reel .s-shorts{flex-grow:1.05}.reel .s-pub{flex-grow:1.45}.reel .s-clip{flex-grow:2.6}.reel .s-film{flex-grow:3.1}
-  .format{grid-template-columns:150px 1fr auto;gap:30px;align-items:center;padding:26px 0}
-  .thumb{height:132px}
-  .format .status{grid-column:auto;margin-top:0;justify-content:flex-end;flex-direction:column;align-items:flex-end;gap:10px}
-  .format h3{font-size:26px}
-  .ugc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+  .reel .s-ugc{flex-grow:1.32}.reel .s-shorts{flex-grow:1.08}.reel .s-pub{flex-grow:1.5}.reel .s-clip{flex-grow:2.7}.reel .s-film{flex-grow:3.2}
+  .format{grid-template-columns:170px 1fr auto;gap:34px;padding:26px 0}
+  .mini{height:140px;grid-row:auto}
+  .format h3{font-size:27px}
+  .status{flex-direction:column;align-items:flex-end;align-self:center;gap:10px}
+  .ugc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+  .dark-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}
   .wl-card{padding:28px}
   .choices{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .waitlist .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
-  .wl-card{margin-top:0}
 }
 </style>
 </head>
@@ -192,39 +253,58 @@ footer{margin-top:90px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));b
     <a href="/ugc">Vidéos UGC</a>
     <a href="#attente">Liste d'attente</a>
   </nav>
-  <a class="start" href="/ugc">Créer mes vidéos UGC</a>
+  <a class="start" href="/ugc">Commencer <span aria-hidden="true">→</span></a>
 </header>
 
 <main>
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <h1 id="hero-title">Votre studio vidéo, de l'UGC au film.</h1>
+    <p class="badge"><i aria-hidden="true"></i>Le studio vidéo IA</p>
+    <h1 id="hero-title">
+      <span class="line">Un seul studio</span>
+      <span class="line" aria-hidden="true">pour <span class="rotator" id="rotator"><span class="is-on">l'UGC.</span><span>les shorts.</span><span>les pubs.</span><span>les clips.</span><span>les films.</span></span></span>
+      <span class="sr-only">pour l'UGC, les shorts, les pubs, les clips et les films.</span>
+    </h1>
     <p class="hero-copy">Clipfast crée vos vidéos UGC, shorts, publicités, clips musicaux et films. Commencez dès aujourd'hui avec 1000 vidéos UGC prêtes à publier.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/ugc">Créer mes vidéos UGC</a>
+      <a class="btn btn-primary" href="/ugc">Créer mes vidéos UGC <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="#attente">Rejoindre la liste d'attente</a>
     </div>
   </div>
 
-  <div class="reel" aria-label="Les cinq formats Clipfast, dans leurs proportions d'écran">
-    <figure class="shot r-916 s-ugc">
-      <div class="screen"><span class="live">Disponible</span><video src="https://doublespeed2.blob.core.windows.net/media/media/a8f3d76e-d5c3-47e0-8434-be53cbbab810/generated/01603bc1-7ec4-44da-915d-b90de8392827-019f4eeb-5dc7-7a73-a62f-8682cbf7f465.mp4" muted playsinline loop autoplay preload="metadata" aria-hidden="true"></video></div>
+  <div class="reel" id="reel" aria-label="Les cinq formats Clipfast, dans leurs proportions d'écran">
+    <figure class="shot s-ugc" data-on>
+      <div class="screen r-916"><span class="tag live">Disponible</span><video src="https://doublespeed2.blob.core.windows.net/media/media/a8f3d76e-d5c3-47e0-8434-be53cbbab810/generated/01603bc1-7ec4-44da-915d-b90de8392827-019f4eeb-5dc7-7a73-a62f-8682cbf7f465.mp4" muted playsinline loop autoplay preload="metadata" aria-hidden="true"></video><p class="cap cap-stroke"><span>1000 vidéos</span><span>en 5 minutes</span></p></div>
       <figcaption>UGC <span>9:16</span></figcaption>
     </figure>
-    <figure class="shot r-916 s-shorts">
-      <div class="screen"><video src="https://doublespeed2.blob.core.windows.net/media/media/3ca0aea8-9dae-4a64-be82-f1168970481c/generated/xrwbLD1MFJpPM9f_UzFQr_YmUtQqDt.mp4" muted playsinline loop autoplay preload="metadata" aria-hidden="true"></video></div>
+    <figure class="shot s-shorts">
+      <div class="screen r-916"><span class="tag soon">Bientôt</span><video src="https://doublespeed2.blob.core.windows.net/media/media/3ca0aea8-9dae-4a64-be82-f1168970481c/generated/xrwbLD1MFJpPM9f_UzFQr_YmUtQqDt.mp4" muted playsinline loop autoplay preload="metadata" aria-hidden="true"></video><p class="cap cap-color"><span>Prêt à</span><span>poster 🔥</span></p></div>
       <figcaption>Shorts <span>9:16</span></figcaption>
     </figure>
-    <figure class="shot r-45 s-pub">
-      <div class="screen"><div class="soon"><div><b>Pub</b><small>Bientôt</small></div></div></div>
+    <figure class="shot s-pub">
+      <div class="screen r-45">
+        <video src="https://doublespeed2.blob.core.windows.net/media/media/e3e45b32-d29e-4d2f-a821-c06c4f101bc8/generated/64810d44-8da4-47b6-b392-c28d8a5e35a6-019d4fed-a614-7690-945c-90007fa3799a.mp4" muted playsinline loop autoplay preload="metadata" aria-hidden="true"></video>
+        <div class="ad-top" aria-hidden="true"><i></i><span>Votre marque<small>Sponsorisé</small></span></div>
+        <div class="ad-cta" aria-hidden="true">Réserver maintenant <b>›</b></div>
+      </div>
       <figcaption>Pub <span>4:5</span></figcaption>
     </figure>
-    <figure class="shot r-169 s-clip">
-      <div class="screen"><div class="soon"><div><b>Clip musical</b><small>Bientôt</small></div></div></div>
+    <figure class="shot s-clip">
+      <div class="screen r-169 viz-clip" aria-hidden="true">
+        <span class="tag soon">Bientôt</span>
+        <div class="lockup"><b>Votre son</b><small>Clip officiel</small></div>
+        <span class="time">02:47</span>
+        <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
       <figcaption>Clip <span>16:9</span></figcaption>
     </figure>
-    <figure class="shot r-239 s-film">
-      <div class="screen"><div class="soon"><div><b>Film</b><small>Bientôt</small></div></div></div>
+    <figure class="shot s-film">
+      <div class="screen r-239 viz-film" aria-hidden="true">
+        <span class="tag soon">Bientôt</span>
+        <div class="sun"></div><div class="ridge"></div>
+        <div class="title"><small>un film clipfast</small><b>Votre histoire</b></div>
+        <p class="subtitle">— On commence quand ?</p>
+      </div>
       <figcaption>Film <span>2.39:1</span></figcaption>
     </figure>
   </div>
@@ -232,13 +312,11 @@ footer{margin-top:90px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));b
 
 <section class="section" id="formats" aria-labelledby="formats-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="formats-title">Un format pour chaque écran.</h2>
-      <p>Du TikTok tourné au téléphone au film en format cinéma. L'UGC est disponible aujourd'hui, les autres formats ouvrent bientôt.</p>
-    </div>
+    <h2 id="formats-title">Un format pour chaque écran.</h2>
+    <p class="lede">Du TikTok tourné au téléphone au film en format cinéma. L'UGC est disponible aujourd'hui, les autres formats ouvrent bientôt.</p>
     <ul class="formats">
       <li class="format">
-        <div class="thumb t-916" aria-hidden="true"><i><video src="https://doublespeed2.blob.core.windows.net/media/media/a8f3d76e-d5c3-47e0-8434-be53cbbab810/generated/af3d59b1-f3c8-4be2-a654-42b897fe2bb2-019f57b2-5609-7521-8233-e058822c7c86.mp4" muted playsinline loop autoplay preload="metadata"></video></i></div>
+        <div class="mini" aria-hidden="true"><div class="screen r-916"><video src="https://doublespeed2.blob.core.windows.net/media/media/a8f3d76e-d5c3-47e0-8434-be53cbbab810/generated/af3d59b1-f3c8-4be2-a654-42b897fe2bb2-019f57b2-5609-7521-8233-e058822c7c86.mp4" muted playsinline loop autoplay preload="metadata"></video></div></div>
         <div>
           <h3>Vidéos UGC</h3>
           <p>Des vidéos réaction et témoignage pour TikTok, Instagram et Facebook, adaptées à votre activité. Aucun tournage, aucun montage.</p>
@@ -246,7 +324,7 @@ footer{margin-top:90px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));b
         <div class="status"><span class="pill pill-live">Disponible à 129 €</span><a class="link" href="/ugc">Voir les vidéos UGC</a></div>
       </li>
       <li class="format">
-        <div class="thumb t-916" aria-hidden="true"><i></i></div>
+        <div class="mini" aria-hidden="true"><div class="screen r-916"><video src="https://doublespeed2.blob.core.windows.net/media/media/a8f3d76e-d5c3-47e0-8434-be53cbbab810/generated/7efbb847-dc3f-4bf9-8f31-ea6a80797f68-019f4f00-b5c5-7f22-bd8e-1c2304c511cd.mp4" muted playsinline loop autoplay preload="metadata"></video></div></div>
         <div>
           <h3>Shorts</h3>
           <p>Des vidéos verticales courtes pour TikTok, Reels et YouTube Shorts.</p>
@@ -254,7 +332,7 @@ footer{margin-top:90px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));b
         <div class="status"><span class="pill pill-soon">Bientôt</span><button type="button" class="link" data-join="shorts">Être prévenu</button></div>
       </li>
       <li class="format">
-        <div class="thumb t-45" aria-hidden="true"><i></i></div>
+        <div class="mini" aria-hidden="true"><div class="screen r-45"><video src="https://doublespeed2.blob.core.windows.net/media/media/a8f3d76e-d5c3-47e0-8434-be53cbbab810/generated/0dee3f5f-bec7-46c4-955c-ba412438fa6c-019f4f3a-9332-7a60-a312-1969d3da5489.mp4" muted playsinline loop autoplay preload="metadata"></video><div class="ad-cta">En savoir plus <b>›</b></div></div></div>
         <div>
           <h3>Publicités</h3>
           <p>Des pubs vidéo pour Meta, TikTok et YouTube, dans le format de chaque plateforme.</p>
@@ -262,7 +340,7 @@ footer{margin-top:90px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));b
         <div class="status"><span class="pill pill-soon">Bientôt</span><button type="button" class="link" data-join="pub">Être prévenu</button></div>
       </li>
       <li class="format">
-        <div class="thumb t-169" aria-hidden="true"><i></i></div>
+        <div class="mini" aria-hidden="true"><div class="screen r-169 viz-clip"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
         <div>
           <h3>Clips musicaux</h3>
           <p>Un clip pour votre morceau, à partir de votre son et de votre direction artistique.</p>
@@ -270,7 +348,7 @@ footer{margin-top:90px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));b
         <div class="status"><span class="pill pill-soon">Bientôt</span><button type="button" class="link" data-join="clip">Être prévenu</button></div>
       </li>
       <li class="format">
-        <div class="thumb t-239" aria-hidden="true"><i></i></div>
+        <div class="mini" aria-hidden="true"><div class="screen r-239 viz-film"><div class="sun"></div><div class="ridge"></div></div></div>
         <div>
           <h3>Films</h3>
           <p>Des courts métrages et des films de marque en format cinéma.</p>
@@ -292,23 +370,29 @@ footer{margin-top:90px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));b
         <li><span><b>Publiez.</b> 1000 vidéos verticales prêtes pour TikTok, Instagram et Facebook.</span></li>
       </ol>
       <div class="actions">
-        <a class="btn btn-primary" href="/ugc#analyser">Créer mes 1000 vidéos</a>
-        <a class="btn btn-ghost" href="/ugc#collections">Voir les exemples par métier</a>
+        <a class="btn btn-primary" href="/ugc#analyser">Créer mes 1000 vidéos <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/ugc#collections">Exemples par métier</a>
       </div>
     </div>
     <div class="wall" aria-hidden="true">
-      <div><video src="https://doublespeed2.blob.core.windows.net/media/media/2984bc11-f513-4c01-8aa3-8febab38b4bf/generated/eaa5ab1d-d26e-4fb8-8d72-ae272d2b353e-019edb76-9218-7112-a583-31ae7765f9d8.mp4" muted playsinline loop autoplay preload="metadata"></video></div>
-      <div><video src="https://doublespeed2.blob.core.windows.net/media/media/a8f3d76e-d5c3-47e0-8434-be53cbbab810/generated/46d8380a-01aa-4a33-83d2-5228338da37a-019f6298-180a-7900-9a32-f4992cfe143f.mp4" muted playsinline loop autoplay preload="metadata"></video></div>
-      <div><video src="https://doublespeed2.blob.core.windows.net/media/media/2dca701e-9e20-48a8-b642-3fb04aed5ea6/generated/8c1f6534-8585-46b6-968f-33b3d50694b1-019e41f7-375b-7b10-b49c-78de5c896c8a.mp4" muted playsinline loop autoplay preload="metadata"></video></div>
+      <div class="screen"><video src="https://doublespeed2.blob.core.windows.net/media/media/2984bc11-f513-4c01-8aa3-8febab38b4bf/generated/eaa5ab1d-d26e-4fb8-8d72-ae272d2b353e-019edb76-9218-7112-a583-31ae7765f9d8.mp4" muted playsinline loop autoplay preload="metadata"></video><p class="cap cap-box"><span>0 tournage.</span><span>0 montage.</span></p></div>
+      <div class="screen main"><video src="https://doublespeed2.blob.core.windows.net/media/media/a8f3d76e-d5c3-47e0-8434-be53cbbab810/generated/46d8380a-01aa-4a33-83d2-5228338da37a-019f6298-180a-7900-9a32-f4992cfe143f.mp4" muted playsinline loop autoplay preload="metadata"></video><p class="cap cap-stroke"><span>Mon resto</span><span>sur TikTok</span></p></div>
+      <div class="screen"><video src="https://doublespeed2.blob.core.windows.net/media/media/2dca701e-9e20-48a8-b642-3fb04aed5ea6/generated/8c1f6534-8585-46b6-968f-33b3d50694b1-019e41f7-375b-7b10-b49c-78de5c896c8a.mp4" muted playsinline loop autoplay preload="metadata"></video><p class="cap cap-color"><span>1000 idées</span><span>de posts</span></p></div>
     </div>
   </div>
 </section>
 
-<section class="waitlist" id="attente" aria-labelledby="wl-title">
-  <div class="wrap">
-    <div class="section-head">
+<section class="dark" id="attente" aria-labelledby="wl-title">
+  <div class="wrap dark-grid">
+    <div>
       <h2 id="wl-title">Shorts, pubs, clips et films arrivent.</h2>
-      <p>Inscrivez-vous pour être prévenu en premier à l'ouverture de chaque format.</p>
+      <p class="lede">Inscrivez-vous pour être prévenu en premier à l'ouverture de chaque format.</p>
+      <div class="formats-mini" aria-hidden="true">
+        <div class="screen r-916"><video src="https://doublespeed2.blob.core.windows.net/media/media/a8f3d76e-d5c3-47e0-8434-be53cbbab810/generated/7efbb847-dc3f-4bf9-8f31-ea6a80797f68-019f4f00-b5c5-7f22-bd8e-1c2304c511cd.mp4" muted playsinline loop autoplay preload="metadata"></video></div>
+        <div class="screen r-45"><video src="https://doublespeed2.blob.core.windows.net/media/media/a8f3d76e-d5c3-47e0-8434-be53cbbab810/generated/0dee3f5f-bec7-46c4-955c-ba412438fa6c-019f4f3a-9332-7a60-a312-1969d3da5489.mp4" muted playsinline loop autoplay preload="metadata"></video></div>
+        <div class="screen r-169 viz-clip"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="screen r-239 viz-film"><div class="sun"></div><div class="ridge"></div></div>
+      </div>
     </div>
     <div class="wl-card" id="wlCard">
       <form id="wlForm" novalidate>
@@ -324,7 +408,7 @@ footer{margin-top:90px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));b
         <label class="field"><span>Votre e-mail</span><input id="wlEmail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.com" required></label>
         <label class="field"><span>Votre projet <em>(facultatif)</em></span><textarea name="project" maxlength="600" placeholder="Ex. : un clip pour mon prochain single, une pub pour mon restaurant…"></textarea></label>
         <label class="hp" aria-hidden="true">Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-        <button class="submit" type="submit">Rejoindre la liste d'attente</button>
+        <button class="submit" type="submit"><span>Rejoindre la liste d'attente</span><span aria-hidden="true">→</span></button>
         <p class="wl-msg" id="wlMsg" role="status" aria-live="polite"></p>
       </form>
       <div class="wl-done" id="wlDone" tabindex="-1">
@@ -335,7 +419,7 @@ footer{margin-top:90px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));b
   </div>
 </section>
 
-<section class="faq" aria-labelledby="faq-title">
+<section class="section faq" aria-labelledby="faq-title">
   <div class="wrap">
     <h2 id="faq-title">Questions fréquentes</h2>
     <div class="faq-list">
@@ -373,17 +457,44 @@ footer{margin-top:90px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));b
 </footer>
 
 <script>
+/* Headline word and highlighted frame move together: UGC → shorts → pubs → clips → films. */
+(function(){
+  var words=Array.prototype.slice.call(document.querySelectorAll("#rotator span"));
+  var shots=Array.prototype.slice.call(document.querySelectorAll("#reel .shot"));
+  var reel=document.getElementById("reel");
+  if(!words.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var rot=document.getElementById("rotator");
+  function fit(){rot.style.width=Math.ceil(words[i].getBoundingClientRect().width)+"px"}
+  var i=0,touched=false;
+  fit();addEventListener("resize",fit);
+  ["pointerdown","wheel","touchstart"].forEach(function(e){reel.addEventListener(e,function(){touched=true},{passive:true})});
+  setInterval(function(){
+    if(document.hidden)return;
+    var prev=i;i=(i+1)%words.length;
+    words[prev].classList.remove("is-on");words[prev].classList.add("is-off");
+    words[i].classList.remove("is-off");words[i].classList.add("is-on");fit();
+    setTimeout(function(){words[prev].classList.remove("is-off")},600);
+    shots.forEach(function(s,k){if(k===i)s.setAttribute("data-on","");else s.removeAttribute("data-on")});
+    if(!touched&&reel.scrollWidth>reel.clientWidth+4){
+      var s=shots[i];reel.scrollTo({left:s.offsetLeft-(reel.clientWidth-s.offsetWidth)/2,behavior:"smooth"});
+    }
+  },2600);
+})();
+
+/* Waitlist */
 (function(){
   var form=document.getElementById("wlForm");
   var card=document.getElementById("wlCard");
   var msg=document.getElementById("wlMsg");
   var email=document.getElementById("wlEmail");
+  var btn=form.querySelector(".submit");
+  var label=btn.firstElementChild;
   var boxes=Array.prototype.slice.call(form.querySelectorAll('input[name="formats"]'));
   var names={shorts:"les shorts",pub:"les pubs",clip:"les clips",film:"les films"};
 
-  document.querySelectorAll("[data-join]").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      boxes.forEach(function(b){if(b.value===btn.dataset.join)b.checked=true});
+  document.querySelectorAll("[data-join]").forEach(function(b){
+    b.addEventListener("click",function(){
+      boxes.forEach(function(x){if(x.value===b.dataset.join)x.checked=true});
       document.getElementById("attente").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
       setTimeout(function(){email.focus({preventScroll:true})},450);
     });
@@ -401,21 +512,20 @@ footer{margin-top:90px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));b
     var value=String(email.value||"").trim();
     if(!formats.length){msg.className="wl-msg error";msg.textContent="Choisissez au moins un format.";boxes[0].focus();return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)){msg.className="wl-msg error";msg.textContent="Ajoutez une adresse e-mail valide.";email.focus();return;}
-    var btn=form.querySelector(".submit");
-    btn.disabled=true;btn.textContent="Inscription…";
+    btn.disabled=true;label.textContent="Inscription…";
     fetch("/api/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
       email:value,formats:formats,project:form.project.value,website:form.website.value
     })}).then(function(r){
       if(r.ok)return;
       return r.json().catch(function(){return {}}).then(function(d){throw new Error(d.error||"FAILED")});
     }).then(function(){
-      document.getElementById("wlDoneText").textContent="On vous écrit à "+value+" dès que "+list(formats)+(formats.length>1?" ouvrent.":" ouvre"+".");
+      document.getElementById("wlDoneText").textContent="On vous écrit à "+value+" dès que "+list(formats)+(formats.length>1?" ouvrent.":" ouvre.");
       card.classList.add("sent");
       document.getElementById("wlDone").focus();
     }).catch(function(err){
       msg.className="wl-msg error";
       msg.textContent=err.message==="RATE_LIMITED"?"Trop d'inscriptions depuis cet appareil. Réessayez dans une heure.":err.message==="INVALID_EMAIL"?"Ajoutez une adresse e-mail valide.":"L'inscription n'a pas fonctionné. Réessayez dans un instant.";
-    }).finally(function(){btn.disabled=false;btn.textContent="Rejoindre la liste d'attente";});
+    }).finally(function(){btn.disabled=false;label.textContent="Rejoindre la liste d'attente";});
   });
 })();
 </script>
